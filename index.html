@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rohit Kumar — Final-year B.Tech (AI/ML) student. Python, ML/NLP, FastAPI. Projects in Text Summarization, Sentiment Analysis, Customer Segmentation and more." />
+  <title>Rohit Kumar — AI/ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0f1c;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --accent-2: #2dd4bf;
+      --radius: 16px;
+      --max-width: 1100px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.05) 0%, transparent 40%);
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 15, 28, 0.7);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500; color: var(--text-muted);
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--accent); transition: width 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a.active::after { width: 100%; }
+    .nav-toggle {
+      display: none; background: none; border: none; color: var(--text);
+      font-size: 1.5rem; cursor: pointer;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 80px; position: relative;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 500; color: var(--accent);
+      background: var(--accent-glow); border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 800;
+      line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-muted);
+      max-width: 620px; margin-bottom: 34px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; font-weight: 600;
+      font-size: 0.9rem; transition: all 0.25s; border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent); color: #04121f;
+    }
+    .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 8px 25px var(--accent-glow); }
+    .btn-outline {
+      background: transparent; border-color: var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap;
+    }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ===== SECTION ===== */
+    section { padding: 90px 0; scroll-margin-top: 70px; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .section-desc { color: var(--text-muted); max-width: 620px; margin-bottom: 44px; font-size: 0.95rem; }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start;
+    }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 0.95rem; }
+    .about-text strong { color: var(--text); }
+    .quick-facts {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .quick-facts h4 { font-size: 0.9rem; margin-bottom: 16px; color: var(--text); }
+    .fact { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    .fact:last-child { border-bottom: none; }
+    .fact span:first-child { color: var(--text-muted); }
+    .fact span:last-child { font-weight: 600; text-align: right; }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+    }
+    .skill-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .skill-card:hover { border-color: rgba(56, 189, 248, 0.3); transform: translateY(-3px); }
+    .skill-card h4 { font-size: 0.85rem; margin-bottom: 14px; color: var(--accent); font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.76rem; padding: 5px 11px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px;
+    }
+    .project-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover {
+      border-color: rgba(56, 189, 248, 0.35); transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+    .project-card h3 { font-size: 1.05rem; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .project-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .project-tags span {
+      font-size: 0.68rem; padding: 4px 9px; border-radius: 5px;
+      background: rgba(56, 189, 248, 0.08); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.15); font-weight: 500;
+    }
+    .project-links { display: flex; gap: 14px; font-size: 0.8rem; font-weight: 600; }
+    .project-links a { color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* ===== EXPERIENCE & EDUCATION TIMELINE ===== */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px;
+      width: 2px; background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 32px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -25px; top: 7px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .timeline-item h4 { font-size: 1rem; margin-bottom: 4px; }
+    .timeline-meta { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .timeline-item p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* ===== CERTIFICATIONS ===== */
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;
+    }
+    .cert-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: rgba(56, 189, 248, 0.3); }
+    .cert-card strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+    .cert-card span { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* ===== CONTACT ===== */
+    .contact-wrap {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px 32px; text-align: center;
+    }
+    .contact-wrap h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 12px; }
+    .contact-wrap p { color: var(--text-muted); margin-bottom: 28px; font-size: 0.95rem; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .contact-links .btn { min-width: 140px; justify-content: center; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center; padding: 30px 20px; font-size: 0.78rem;
+      color: var(--text-muted); border-top: 1px solid var(--border);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed; top: 64px; left: 0; width: 100%;
+        background: rgba(10, 15, 28, 0.97); backdrop-filter: blur(14px);
+        flex-direction: column; padding: 24px; gap: 18px;
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-120%); transition: transform 0.3s;
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-toggle { display: block; }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+      .contact-wrap { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo">Rohit<span>.</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-badge">Open to full-time ML / Software roles · 2027</div>
+      <h1>Hi, I'm <span class="accent">Rohit Kumar</span><br />AI/ML Engineer & Python Developer</h1>
+      <p class="hero-sub">
+        Final-year B.Tech (AI/ML) student with hands-on experience building ML and web applications.
+        I turn data into models and models into products — from NLP pipelines to FastAPI deployments.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="RESUME_PDF_LINK" download class="btn btn-outline">Download Resume</a>
+        <a href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">6+</div><div class="stat-label">ML / Web Projects</div></div>
+        <div><div class="stat-num">96.5%</div><div class="stat-label">CNN Test Accuracy</div></div>
+        <div><div class="stat-num">~2,200</div><div class="stat-label">Customers Segmented</div></div>
+        <div><div class="stat-num">4</div><div class="stat-label">NPTEL / Coursera Certs</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container reveal">
+      <div class="section-label">About</div>
+      <h2 class="section-title">A builder who learns by shipping.</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a final-year <strong>B.Tech (AI/ML)</strong> student at Government Engineering College, Kishanganj.
+            My core stack is <strong>Python, SQL, Scikit-learn, TensorFlow</strong>, and I enjoy the full loop —
+            cleaning data, training models, evaluating them honestly, and wrapping them in a usable API.
+          </p>
+          <p>
+            I've built an end-to-end <strong>T5 text summarizer</strong> deployed with FastAPI, compared
+            <strong>VADER vs RoBERTa</strong> for sentiment analysis, and segmented customers with K-Means + PCA.
+            I also interned at <strong>NIT Patna</strong>, where I built the front-end of an official lab website.
+          </p>
+          <p>
+            I'm looking for a full-time <strong>software or ML role</strong> where I can solve real problems,
+            write clean code, and learn fast from people who care about craft.
+          </p>
+        </div>
+        <div class="quick-facts">
+          <h4>Quick Facts</h4>
+          <div class="fact"><span>Location</span><span>Kishanganj, Bihar, India</span></div>
+          <div class="fact"><span>Degree</span><span>B.Tech AI/ML (2027)</span></div>
+          <div class="fact"><span>CGPA</span><span>7.59</span></div>
+          <div class="fact"><span>Languages</span><span>Hindi, English</span></div>
+          <div class="fact"><span>Email</span><span>rohitkumar9304667@gmail.com</span></div>
+          <div class="fact"><span>Phone</span><span>+91 9304667420</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container reveal">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">Tools I use to build and ship.</h2>
+      <p class="section-desc">A practical stack — not a laundry list. These are the tools I've actually used in projects and internships.</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Languages</h4>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h4>Core CS</h4>
+          <div class="chips">
+            <span class="chip">OOP</span><span class="chip">Data Structures</span><span class="chip">Algorithms</span><span class="chip">DBMS</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h4>ML / DL</h4>
+          <div class="chips">
+            <span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Hugging Face</span><span class="chip">NumPy</span><span class="chip">Pandas</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h4>Web & APIs</h4>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Flask</span><span class="chip">FastAPI</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h4>Tools</h4>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Jupyter</span><span class="chip">Google Colab</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container reveal">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Things I've built and learned from.</h2>
+      <p class="section-desc">Six projects across NLP, deep learning, and classic ML. Each one taught me something I couldn't learn from a tutorial.</p>
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card">
+          <h3>Text Summarizer (NLP)</h3>
+          <p>End-to-end summarizer using a T5 model, FastAPI backend, and an HTML/CSS/JS frontend. Built and tested on Google Colab.</p>
+          <div class="project-tags"><span>T5</span><span>Hugging Face</span><span>FastAPI</span><span>NLP</span></div>
+          <div class="project-links">
+            <a href="PROJECT_LIVE_LINK_1" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="PROJECT_GITHUB_LINK_1" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <h3>Amazon Reviews Sentiment Analysis</h3>
+          <p>Scraped Amazon reviews with BeautifulSoup and Selenium, then compared VADER and RoBERTa for sentiment classification.</p>
+          <div class="project-tags"><span>BeautifulSoup</span><span>Selenium</span><span>RoBERTa</span><span>Kaggle</span></div>
+          <div class="project-links">
+            <a href="PROJECT_GITHUB_LINK_2" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <h3>SmartCart Customer Segmentation</h3>
+          <p>Segmented ~2,200 customers into 4 clusters using K-Means, Agglomerative Clustering, Elbow Method, and Silhouette Score.</p>
+          <div class="project-tags"><span>K-Means</span><span>PCA</span><span>Clustering</span></div>
+          <div class="project-links">
+            <a href="PROJECT_GITHUB_LINK_3" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+          <h3>MNIST Digit Classification</h3>
+          <p>Trained an 81,066-parameter CNN that reached ~96.5% test accuracy using TensorFlow/Keras.</p>
+          <div class="project-tags"><span>CNN</span><span>TensorFlow</span><span>Keras</span></div>
+          <div class="project-links">
+            <a href="PROJECT_GITHUB_LINK_4" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card">
+          <h3>Heart Disease Prediction</h3>
+          <p>Compared Logistic Regression, Random Forest, and SVM on 303 records. Random Forest gave the best F1 with ~87% accuracy.</p>
+          <div class="project-tags"><span>Scikit-learn</span><span>Random Forest</span><span>SVM</span></div>
+          <div class="project-links">
+            <a href="PROJECT_GITHUB_LINK_5" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card">
+          <h3>CreditWise Loan Approval</h3>
+          <p>Built a preprocessing-to-evaluation pipeline comparing KNN, Logistic Regression, and Naive Bayes; best accuracy 81%.</p>
+          <div class="project-tags"><span>Scikit-learn</span><span>KNN</span><span>Naive Bayes</span></div>
+          <div class="project-links">
+            <a href="PROJECT_GITHUB_LINK_6" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container reveal">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Where I've worked.</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Web Development Intern — NIT Patna</h4>
+          <div class="timeline-meta">June 2025</div>
+          <p>
+            Built the front-end of the official lab website in a 4-member team using HTML, CSS, and JavaScript.
+            Designed responsive layouts and navigation that work across screen sizes. Used Git/GitHub for version control,
+            tested across browsers, and deployed on GitHub Pages.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <h4>Internshala Student Partner — GEC Kishanganj</h4>
+          <div class="timeline-meta">Position of Responsibility</div>
+          <p>Promoted internship and skill-development programs to students through campus outreach and events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education">
+    <div class="container reveal">
+      <div class="section-label">Education & Certifications</div>
+      <h2 class="section-title">Foundations and proof of learning.</h2>
+
+      <div class="timeline" style="margin-bottom: 50px;">
+        <div class="timeline-item">
+          <h4>B.Tech — Artificial Intelligence & Machine Learning</h4>
+          <div class="timeline-meta">Government Engineering College, Kishanganj · Expected 2027 · CGPA 7.59</div>
+        </div>
+        <div class="timeline-item">
+          <h4>Class XII — BSEB</h4>
+          <div class="timeline-meta">2022 · 71%</div>
+        </div>
+        <div class="timeline-item">
+          <h4>Class X — BSEB</h4>
+          <div class="timeline-meta">2020 · 67%</div>
+        </div>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card"><strong>Introduction to Machine Learning</strong><span>NPTEL, IIT Kharagpur · Elite, 67%</span></div>
+        <div class="cert-card"><strong>Database Management Systems</strong><span>NPTEL</span></div>
+        <div class="cert-card"><strong>Google Data Analytics</strong><span>Coursera</span></div>
+        <div class="cert-card"><strong>Drone Boot Camp</strong><span>IIT Dhanbad · 2024</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container reveal">
+      <div class="contact-wrap">
+        <h2>Let's build something useful.</h2>
+        <p>I'm actively looking for full-time ML / software roles starting 2027. If you have a problem worth solving, I'd love to hear about it.</p>
+        <div class="contact-links">
+          <a href="mailto:rohitkumar9304667@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+          <a href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="https://kaggle.com/YOUR_KAGGLE" target="_blank" rel="noopener" class="btn btn-outline">Kaggle</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Rohit Kumar. Built with HTML, CSS, and vanilla JavaScript.</p>
+  </footer>
+
+  <script>
+    // ===== MOBILE NAV TOGGLE =====
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ===== ACTIVE NAV LINK ON SCROLL =====
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const observerOptions = { root: null, rootMargin: '-40% 0px -55% 0px', threshold: 0 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, observerOptions);
+    sections.forEach(section => observer.observe(section));
+
+    // ===== REVEAL ON SCROLL =====
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
